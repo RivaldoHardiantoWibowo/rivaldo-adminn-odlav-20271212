@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Selamat Idul Fitri 🌙</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --sand: #f5ede0;
+    --sand2: #eedbc3;
+    --terracotta: #c9714a;
+    --clay: #a85a38;
+    --sage: #7a9e87;
+    --sage-light: #d4e8da;
+    --warm-white: #fdf8f3;
+    --text: #2d2318;
+    --text-muted: #8a7060;
+    --moon: #f0c97a;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { height: 100%; }
+
+  body {
+    min-height: 100vh;
+    background: var(--sand);
+    font-family: 'Instrument Sans', sans-serif;
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 20px;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  .blob {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .blob-1 { width: 500px; height: 500px; background: rgba(201,113,74,0.12); top: -100px; right: -100px; }
+  .blob-2 { width: 400px; height: 400px; background: rgba(122,158,135,0.15); bottom: -80px; left: -80px; }
+  .blob-3 { width: 300px; height: 300px; background: rgba(240,201,122,0.2); top: 40%; left: 30%; }
+
+  .wrap {
+    position: relative; z-index: 1;
+    max-width: 480px; width: 100%;
+    display: flex; flex-direction: column;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--warm-white);
+    border: 1px solid var(--sand2);
+    border-radius: 100px;
+    padding: 6px 14px;
+    font-size: 13px;
+    color: var(--text-muted);
+    align-self: flex-start;
+    margin-bottom: 20px;
+    opacity: 0;
+    animation: pop 0.5s ease 0.2s forwards;
+  }
+
+  .badge-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--sage);
+    animation: pulse-dot 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-dot {
+    0%,100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  .card {
+    background: var(--warm-white);
+    border-radius: 24px;
+    padding: 40px 36px 36px;
+    border: 1px solid rgba(201,113,74,0.1);
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(16px);
+    animation: rise 0.7s cubic-bezier(0.16,1,0.3,1) 0.3s forwards;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle at top right, rgba(201,113,74,0.07), transparent 70%);
+    pointer-events: none;
+  }
+
+  .moon-area { display: flex; justify-content: flex-end; margin-bottom: 28px; }
+  .moon-svg { width: 72px; height: 72px; }
+
+  .arabic {
+    font-size: 22px;
+    color: var(--text-muted);
+    text-align: right;
+    direction: rtl;
+    margin-bottom: 24px;
+    line-height: 1.6;
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+  }
+
+  .headline {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(32px, 8vw, 48px);
+    line-height: 1.05;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+
+  .headline em { color: var(--terracotta); font-style: italic; }
+
+  .year-tag {
+    display: inline-block;
+    background: var(--sage-light);
+    color: var(--sage);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 6px;
+    margin-bottom: 28px;
+    margin-top: 8px;
+  }
+
+  .divider { display: flex; align-items: center; gap: 12px; margin: 0 0 24px; }
+  .divider-line { flex: 1; height: 1px; background: var(--sand2); }
+  .divider-icon { font-size: 16px; line-height: 1; }
+
+  .to-section { margin-bottom: 24px; }
+  .to-label { font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 4px; }
+  .to-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(36px, 10vw, 56px);
+    line-height: 1;
+    color: var(--text);
+    font-style: italic;
+  }
+
+  .message {
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--text-muted);
+    margin-bottom: 32px;
+    padding: 20px;
+    background: var(--sand);
+    border-radius: 16px;
+    border-left: 3px solid var(--sand2);
+  }
+
+  .message strong { color: var(--terracotta); font-weight: 600; }
+
+  .footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 24px;
+    border-top: 1px solid var(--sand2);
+  }
+
+  .from-label { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 2px; }
+  .from-name { font-family: 'DM Serif Display', serif; font-size: 20px; color: var(--text); }
+
+  .footer-deco { display: flex; gap: 6px; align-items: center; }
+  .deco-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--sand2); }
+  .deco-dot:nth-child(2) { background: var(--terracotta); opacity: 0.5; width: 10px; height: 10px; }
+  .deco-dot:nth-child(3) { background: var(--sage); opacity: 0.4; }
+
+  .footnote {
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 20px;
+    opacity: 0;
+    animation: rise 0.5s ease 0.8s forwards;
+    letter-spacing: 0.05em;
+  }
+
+  @keyframes rise { to { opacity: 1; transform: translateY(0); } }
+  @keyframes pop { to { opacity: 1; } }
+
+  .card > * { opacity: 0; transform: translateY(8px); animation: rise 0.5s ease forwards; }
+  .card > *:nth-child(1) { animation-delay: 0.5s; }
+  .card > *:nth-child(2) { animation-delay: 0.6s; }
+  .card > *:nth-child(3) { animation-delay: 0.65s; }
+  .card > *:nth-child(4) { animation-delay: 0.7s; }
+  .card > *:nth-child(5) { animation-delay: 0.75s; }
+  .card > *:nth-child(6) { animation-delay: 0.8s; }
+  .card > *:nth-child(7) { animation-delay: 0.85s; }
+  .card > *:nth-child(8) { animation-delay: 0.9s; }
+
+  @media (max-width: 480px) {
+    .card { padding: 28px 22px 24px; }
+    .arabic { font-size: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+<div class="blob blob-3"></div>
+
+<div class="wrap">
+
+  <div class="badge">
+    <span class="badge-dot"></span>
+    1446 Hijriyah
+  </div>
+
+  <div class="card">
+
+    <div class="moon-area">
+      <svg class="moon-svg" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="14" cy="18" r="1.5" fill="#f0c97a" opacity="0.6"/>
+        <circle cx="22" cy="8" r="1" fill="#f0c97a" opacity="0.4"/>
+        <circle cx="8" cy="32" r="1" fill="#f0c97a" opacity="0.3"/>
+        <circle cx="18" cy="44" r="1.5" fill="#f0c97a" opacity="0.35"/>
+        <circle cx="6" cy="12" r="0.8" fill="#f0c97a" opacity="0.5"/>
+        <path d="M52 12C43.2 12 36 19.2 36 28C36 36.8 43.2 44 52 44C55.6 44 58.9 42.8 61.5 40.7C58.5 43 54.8 44.5 50.7 44.5C41.3 44.5 33.7 36.9 33.7 27.5C33.7 18.1 41.3 10.5 50.7 10.5C52.1 10.5 53.5 10.7 54.8 11C53.9 11.3 52.9 12 52 12Z" fill="#f0c97a"/>
+        <path d="M62 20 L63.2 23.6 L67 24 L64.2 26.5 L65.2 30 L62 28 L58.8 30 L59.8 26.5 L57 24 L60.8 23.6 Z" fill="#f0c97a" opacity="0.7"/>
+      </svg>
+    </div>
+
+    <div class="arabic">مِنَ الْعَائِدِينَ وَالْفَائِزِينَ</div>
+
+    <div class="headline">Selamat Hari Raya <em>Idul Fitri</em></div>
+    <div class="year-tag">1446 H · 2025 M</div>
+
+    <div class="divider">
+      <div class="divider-line"></div>
+      <span class="divider-icon">🌙</span>
+      <div class="divider-line"></div>
+    </div>
+
+    <div class="to-section">
+      <div class="to-label">buat</div>
+      <div class="to-name" id="to-name">Kamu</div>
+    </div>
+
+    <p class="message" id="message-text">
+      <strong>Minal aidin wal faizin ya</strong> — mohon maaf lahir &amp; batin 🙏<br><br>
+      Semoga lebaran kali ini jadi momen yang bener-bener recharge buat kamu — penuh kehangatan bareng keluarga, banyak tawa, banyak ketupat, dan semua hal yang bikin hati tentrem. Selamat merayakan! 🕌✨
+    </p>
+
+    <div class="footer">
+      <div>
+        <div class="from-label">dari</div>
+        <div class="from-name" id="from-name">Sahabatmu</div>
+      </div>
+      <div class="footer-deco">
+        <div class="deco-dot"></div>
+        <div class="deco-dot"></div>
+        <div class="deco-dot"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footnote">dikirim dengan tulus 🤍</div>
+</div>
+
+<script>
+  const seg = window.location.pathname.split('/').filter(Boolean);
+  const raw = seg[0] || '';
+  const name = raw
+    ? decodeURIComponent(raw)
+        .replace(/-/g, ' ')
+        .split(' ')
+        .map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())
+        .join(' ')
+    : null;
+
+  // ← Ganti dengan namamu!
+  const senderName = 'Sahabatmu';
+
+  // Custom message per orang (opsional)
+  const customMsg = {
+    // 'Rivaldo': 'Hei Valdo! Minal aidin wal faizin ya bro...',
+  };
+
+  if (name) {
+    document.getElementById('to-name').textContent = name;
+    document.title = `Selamat Idul Fitri, ${name}! 🌙`;
+  }
+
+  document.getElementById('from-name').textContent = senderName;
+
+  if (name && customMsg[name]) {
+    document.getElementById('message-text').innerHTML = customMsg[name];
+  }
+</script>
+</body>
+</html>
