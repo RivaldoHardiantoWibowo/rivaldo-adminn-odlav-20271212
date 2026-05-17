@@ -1,0 +1,26 @@
+{
+  "orderId": "cmp9ih9060006w1kc8hklnrpn",
+  "slug": "rivaldo-adminn-odlav",
+  "groomName": "Rivaldo Adminn",
+  "brideName": "Odlav",
+  "weddingDate": "2027-12-12",
+  "location": "Bogor,Indonesia",
+  "template": {
+    "id": "cmp9ig6i00004w1kc8igxlqsd",
+    "name": "test",
+    "originalRepoUrl": "https://github.com/RivaldoHardiantoWibowo/eid-al-fitr"
+  },
+  "package": {
+    "id": "cmp98w95s0003w1kcnw132qdb",
+    "name": "plus plus plus",
+    "price": 45000
+  },
+  "customerEmail": "rivaldo@example.com",
+  "customerPhone": "081234567890",
+  "createdAt": "2026-05-17T08:26:42.475Z",
+  "metadata": {
+    "clonedFrom": "https://github.com/RivaldoHardiantoWibowo/eid-al-fitr",
+    "clonedAt": "2026-05-17T08:26:42.475Z",
+    "version": "1.0.0"
+  }
+}
